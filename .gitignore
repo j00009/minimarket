@@ -11,3 +11,19 @@ logs/
 Thumbs.db
 
 /generated/prisma
+
+# Local configuration and credentials; commit only the example template.
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Local database dumps and packaged archives.
+backups/
+*.zip
+
+# Private key and credential formats.
+*.pem
+*.key
+*.p12
+*.pfx
