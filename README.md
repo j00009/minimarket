@@ -6,7 +6,7 @@ Sistema para administrar un minimarket: productos, categorías, proveedores, sto
 
 Necesitas Node.js, pnpm y Docker Desktop. Los comandos se ejecutan desde la raíz del proyecto.
 
-```
+```bash
 pnpm.cmd run setup      # solo la primera vez
 pnpm.cmd run start:dev
 ```
@@ -15,27 +15,31 @@ pnpm.cmd run start:dev
 
 Los ejemplos usan `pnpm.cmd` por PowerShell en Windows. Si tu terminal ejecuta `pnpm` directamente, úsalo.
 
-Servicio
-URL
+| Servicio | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| API | http://localhost:3000/api |
+| Swagger | http://localhost:3000/docs |
 
-Frontend
-http://localhost:5173
+## Cuentas de prueba
 
-API
-http://localhost:3000/api
+Las crea el seed. Son solo para desarrollo local.
 
-Swagger
-http://localhost:3000/docs
+| Rol | Correo | Contraseña | PIN de autorización |
+|---|---|---|---|
+| `SUPER_ADMIN` | `superadmin@minimarket.local` | `SuperAdmin123` | `1234` |
+| `ADMIN` | `admin@minimarket.local` | `Admin123` | `2222` |
+| `SUPERVISOR` | `supervisor@minimarket.local` | `Supervisor123` | `3333` |
 
 ## Base de datos
 
-```
+```txt
 postgresql://app:secret@127.0.0.1:5431/minimarket?schema=public
 ```
 
 Para hacer los pasos por separado:
 
-```
+```bash
 docker compose -f infra/docker-compose.yml up -d
 pnpm.cmd run migrate
 pnpm.cmd db:seed
@@ -47,29 +51,15 @@ pnpm.cmd db:seed
 
 El detalle de parámetros, respuestas y errores está en Swagger. Todas las rutas parten de `/api`.
 
-Recurso
-Operaciones
-
-`/auth`
-`POST /login`, `GET /me`
-
-`/usuarios`
-listar, crear, ver, editar, eliminar
-
-`/categorias`
-listar, crear, ver, editar, eliminar
-
-`/proveedores`
-listar, crear, ver, editar, eliminar
-
-`/productos`
-listar, crear, ver, editar, eliminar, `GET /alertas/stock-bajo`
-
-`/movimientos`
-listar, crear, ver
-
-`/ventas`
-listar, crear, ver, eliminar
+| Recurso | Operaciones |
+|---|---|
+| `/auth` | `POST /login`, `GET /me` |
+| `/usuarios` | listar, crear, ver, editar, eliminar |
+| `/categorias` | listar, crear, ver, editar, eliminar |
+| `/proveedores` | listar, crear, ver, editar, eliminar |
+| `/productos` | listar, crear, ver, editar, eliminar, `GET /alertas/stock-bajo` |
+| `/movimientos` | listar, crear, ver |
+| `/ventas` | listar, crear, ver, eliminar |
 
 Filtros de productos: `q`, `nombre`, `categoriaId`, `proveedorId`, `stockBajo`, `precioMin`, `precioMax`, `stockMin`, `stockMax`, `page`, `limit`.
 
@@ -81,23 +71,13 @@ Los DTOs usan `class-validator` y `class-transformer`, con un `ValidationPipe` g
 
 ## Otros scripts
 
-Comando
-Qué hace
-
-`pnpm.cmd run migrate:status`
-Revisa el estado de las migraciones
-
-`pnpm.cmd run prisma:validate`
-Valida el schema de Prisma
-
-`pnpm.cmd run build`
-Compila backend y frontend
-
-`pnpm.cmd run test`
-Tests unitarios del backend
-
-`pnpm.cmd run test:e2e`
-Tests e2e del backend
+| Comando | Qué hace |
+|---|---|
+| `pnpm.cmd run migrate:status` | Revisa el estado de las migraciones |
+| `pnpm.cmd run prisma:validate` | Valida el schema de Prisma |
+| `pnpm.cmd run build` | Compila backend y frontend |
+| `pnpm.cmd run test` | Tests unitarios del backend |
+| `pnpm.cmd run test:e2e` | Tests e2e del backend |
 
 ## Archivos no versionados
 
